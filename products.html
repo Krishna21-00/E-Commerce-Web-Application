@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Products - Krishna E-Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Krishna E-Shop</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <main style="padding:24px 36px">
+    <h1>All Products</h1>
+
+    <div class="filters glass" style="padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+      <input id="search-box" placeholder="Search products..." style="padding:8px 12px;border-radius:8px;border:1px solid rgba(2,6,23,0.06);flex:1;min-width:180px">
+      <select id="category-filter" style="padding:8px;border-radius:8px;border:1px solid rgba(2,6,23,0.06)">
+        <option value="all">All Categories</option>
+        <option>Electronics</option>
+        <option>Accessories</option>
+        <option>Watches</option>
+        <option>Gaming</option>
+        <option>Audio</option>
+      </select>
+      <input id="price-min" type="number" placeholder="Min" style="width:90px;padding:8px;border-radius:8px;border:1px solid rgba(2,6,23,0.06)">
+      <input id="price-max" type="number" placeholder="Max" style="width:90px;padding:8px;border-radius:8px;border:1px solid rgba(2,6,23,0.06)">
+      <select id="sort-by" style="padding:8px;border-radius:8px;border:1px solid rgba(2,6,23,0.06)">
+        <option value="newest">Newest</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+      <button id="clear-filters" class="btn ghost">Clear</button>
+    </div>
+
+    <div id="products" class="products-grid"></div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

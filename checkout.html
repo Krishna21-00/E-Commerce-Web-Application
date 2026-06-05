@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout - Krishna E-Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav"><div class="logo">Krishna E-Shop</div></nav>
+  <main style="padding:24px 36px;max-width:800px;margin:auto">
+    <h1>Checkout</h1>
+    <div class="glass" style="padding:18px">
+      <form id="checkout-form">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <input name="name" placeholder="Full name" required>
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="phone" placeholder="Phone number" required>
+          <input name="address" placeholder="Address" required>
+        </div>
+        <div style="margin-top:12px">
+          <label>Payment Method</label>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <label><input type="radio" name="pay" value="cod" checked> Cash On Delivery</label>
+            <label><input type="radio" name="pay" value="upi"> UPI</label>
+            <label><input type="radio" name="pay" value="card"> Card</label>
+          </div>
+        </div>
+        <div style="margin-top:12px"><button class="btn primary">Place Order</button></div>
+      </form>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script>
+    document.getElementById('checkout-form').addEventListener('submit',function(e){
+      e.preventDefault();
+      localStorage.removeItem('cart');
+      alert('Order placed successfully');
+      window.location = 'index.html';
+    })
+  </script>
+</body>
+</html>

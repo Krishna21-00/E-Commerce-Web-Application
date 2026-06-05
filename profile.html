@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile - Krishna E-Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav"><div class="logo">Krishna E-Shop</div></nav>
+  <main style="padding:24px 36px;max-width:960px;margin:auto">
+    <div class="glass" style="padding:18px;display:flex;gap:18px;align-items:center">
+      <div style="width:96px;height:96px;border-radius:50%;background:#eee"></div>
+      <div>
+        <h3 id="user-name">User</h3>
+        <div id="user-email">email@example.com</div>
+      </div>
+      <div style="margin-left:auto">
+        <button class="btn" id="logout">Logout</button>
+      </div>
+    </div>
+
+    <section style="margin-top:18px;display:flex;gap:12px">
+      <div class="glass" style="padding:12px;flex:1">Orders<br><strong>0</strong></div>
+      <div class="glass" style="padding:12px;flex:1">Wishlist<br><strong>0</strong></div>
+      <div class="glass" style="padding:12px;flex:1">Settings</div>
+    </section>
+  </main>
+
+  <script>
+    const u = JSON.parse(localStorage.getItem('user')||'null');
+    if(u){document.getElementById('user-name').textContent = u.name||u.email;document.getElementById('user-email').textContent = u.email||''}
+    document.getElementById('logout').addEventListener('click',()=>{localStorage.removeItem('user');window.location='index.html'})
+  </script>
+</body>
+</html>

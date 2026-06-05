@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Krishna E-Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main style="display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px">
+    <div class="glass" style="width:360px;padding:24px">
+      <h2>Login</h2>
+      <form id="login-form">
+        <input name="email" type="email" placeholder="Email" required style="width:100%;padding:10px;margin:8px 0">
+        <input name="password" type="password" placeholder="Password" required style="width:100%;padding:10px;margin:8px 0">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <label><input type="checkbox" name="remember"> Remember Me</label>
+          <button class="btn primary">Login</button>
+        </div>
+      </form>
+      <p style="margin-top:12px">No account? <a href="register.html">Register here</a></p>
+    </div>
+  </main>
+  <script>
+    document.getElementById('login-form').addEventListener('submit',function(e){
+      e.preventDefault();
+      const f = e.target; const user = {email:f.email.value};
+      localStorage.setItem('user',JSON.stringify(user));
+      alert('Login successful'); window.location='profile.html';
+    })
+  </script>
+</body>
+</html>

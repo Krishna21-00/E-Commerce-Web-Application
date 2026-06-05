@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Commerce Web App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Krishna E-Shop</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+    <button id="theme-toggle" class="btn ghost" onclick="toggleTheme()">🌙</button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content glass">
+      <h1>Discover Amazing Products</h1>
+      <p>Experience next generation shopping</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="products.html">Shop Now</a>
+      </div>
+    </div>
+<img src="images/Laptop.webp" alt="product" class="hero-image">
+  </header>
+
+  <section class="featured">
+    <h2>Featured Products</h2>
+    <div id="products" class="products-grid"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div>Quick Links: <a href="products.html">Products</a> · <a href="#contact">Contact</a></div>
+    <div>© Krishna Kumar E 2026</div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

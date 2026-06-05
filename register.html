@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register - Krishna E-Shop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main style="display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px">
+    <div class="glass" style="width:420px;padding:24px">
+      <h2>Create Account</h2>
+      <form id="register-form">
+        <input name="name" placeholder="Full name" required style="width:100%;padding:10px;margin:8px 0">
+        <input name="email" type="email" placeholder="Email" required style="width:100%;padding:10px;margin:8px 0">
+        <input name="password" type="password" placeholder="Password" required style="width:100%;padding:10px;margin:8px 0">
+        <input name="confirm" type="password" placeholder="Confirm password" required style="width:100%;padding:10px;margin:8px 0">
+        <div><button class="btn primary">Create Account</button></div>
+      </form>
+      <p style="margin-top:12px">Already have account? <a href="login.html">Login</a></p>
+    </div>
+  </main>
+  <script>
+    document.getElementById('register-form').addEventListener('submit',function(e){
+      e.preventDefault();
+      const f = e.target; if(f.password.value!==f.confirm.value){alert('Passwords do not match');return}
+      const user = {name:f.name.value,email:f.email.value};
+      localStorage.setItem('user',JSON.stringify(user));
+      alert('Account created'); window.location='profile.html';
+    })
+  </script>
+</body>
+</html>
